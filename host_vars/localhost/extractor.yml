@@ -109,6 +109,19 @@ extractor_configs:
           - "--exclude=*"
     tag: mediamtx
 
+  - repo_name: moqtail
+    repo_url: https://github.com/moqtail/moqtail.git
+    rsync_steps:
+      - src: docs/
+        dest: docs/
+        opts:
+          - "--exclude=/.vitepress"
+          - "--exclude=/public"
+          - "--include=*/"
+          - "--include=*/.md"
+          - "--exclude=*"
+    tag: moqtail
+
   - repo_name: msgspec
     repo_url: https://github.com/jcrist/msgspec.git
     rsync_steps:
@@ -406,3 +419,16 @@ extractor_configs:
           - "--include=*.tsx"
           - "--exclude=*"
     tag: vitest
+
+  - repo_name: zlmediakit
+    repo_url: "https://github.com/ZLMediaKit/docs.git"
+    rsync_steps:
+      - src: src/
+        dest: docs/
+        opts:
+          - "--exclude=/.vuepress"
+          - "--exclude=/zh"
+          - "--include=*/"
+          - "--include=*.md"
+          - "--exclude=*"
+    tag: zlmediakit
