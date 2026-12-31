@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/vhbui02/context-engineering/config.schema.json",
+  "title": "Context Engineering Configuration",
+  "description": "Declarative catalog of third-party repositories to extract and pack into LLM-feedable documentation.",
+  "type": "object",
+  "required": ["defaults", "repositories"],
+  "additionalProperties": false,
+  "properties": {
+    "defaults": {
+      "type": "object",
+      "description": "Default settings applied to every repository source unless overridden.",
+      "required": ["dest", "extensions"],
+      "additionalProperties": false,
+      "properties": {
+        "dest": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*\\.\\.).+$",
+          "description": "Default relative destination directory inside the temporary staging tree."
+        },
+        "extensions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]+$"
+          },
+          "description": "Default file extensions (without leading dot) to include."
+        }
+      }
+    },
+    "repositories": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Map of unique repository IDs to their extraction definitions.",
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/repository"
+      }
+    }
+  },
+  "$defs": {
+    "repository": {
+      "type": "object",
+      "required": ["url", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https?://.+\\.git$",
+          "description": "HTTPS Git repository URL (SSH URLs are disallowed)."
+        },
+        "versions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^/\\s]+$"
+          },
+          "description": "Optional list of git refs (branch/tag) to extract. Use 'latest' for the default branch."
+        },
+        "version_source": {
+          "$ref": "#/$defs/versionSource",
+          "description": "Optional dynamic version resolver for repositories whose doc path embeds a release tag."
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "description": "One or more declarative path extraction rules."
+        },
+        "repomix": {
+          "$ref": "#/$defs/repomixOverrides",
+          "description": "Optional per-repository Repomix CLI overrides on top of repomix.config.json."
+        }
+      },
+      "not": {
+        "required": ["versions", "version_source"]
+      }
+    },
+    "versionSource": {
+      "type": "object",
+      "required": ["type", "repo"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["github_latest_tag"],
+          "description": "Resolver strategy for fetching the dynamic version."
+        },
+        "repo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+          "description": "GitHub repository in 'owner/name' format."
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["src"],
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*\\.\\.).+$",
+          "description": "Relative source directory inside the cloned repository. Supports '{version}' when version_source is set."
+        },
+        "dest": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*\\.\\.).+$",
+          "description": "Relative destination directory inside the staging tree (defaults to defaults.dest)."
+        },
+        "extensions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]+$"
+          },
+          "description": "File extensions without leading dot (defaults to defaults.extensions)."
+        },
+        "includes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Ordered rsync include patterns applied before excludes."
+        },
+        "excludes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Ordered rsync exclude patterns applied after includes."
+        }
+      }
+    },
+    "repomixOverrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "type": "string",
+          "enum": ["markdown", "xml", "json", "plain"],
+          "description": "Override output style."
+        },
+        "compress": {
+          "type": "boolean",
+          "description": "Extract essential code structure using Tree-sitter."
+        },
+        "remove_comments": {
+          "type": "boolean",
+          "description": "Strip code comments before packing."
+        },
+        "remove_empty_lines": {
+          "type": "boolean",
+          "description": "Remove blank lines from packed files."
+        },
+        "show_line_numbers": {
+          "type": "boolean",
+          "description": "Prefix lines with line numbers."
+        },
+        "token_budget": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Fail when packed output exceeds this many tokens."
+        },
+        "split_output": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?(kb|mb)$",
+          "description": "Split output into numbered files of max size (e.g. '500kb', '2mb')."
+        },
+        "header_text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Custom header text prepended to the packed output."
+        }
+      }
+    }
+  }
+}

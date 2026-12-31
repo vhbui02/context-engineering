@@ -1,0 +1,234 @@
+# yaml-language-server: $schema=./config.schema.json
+---
+defaults:
+  dest: docs
+  extensions:
+    - md
+
+repositories:
+  ansible:
+    url: https://github.com/ansible/ansible-documentation.git
+    sources:
+      - src: docs/docsite/rst
+        extensions: [rst]
+        excludes: [_themes]
+
+  axios:
+    url: https://github.com/axios/axios.git
+    sources:
+      - src: docs/pages
+
+  bp-react:
+    url: https://github.com/alan2207/bulletproof-react.git
+    sources:
+      - src: docs
+      - src: apps/react-vite/src
+        dest: src
+        extensions: [ts, tsx]
+
+  coturn:
+    url: https://github.com/coturn/coturn.git
+    sources:
+      - src: docs
+
+  fish:
+    url: https://github.com/fish-shell/fish-shell.git
+    versions:
+      - latest
+      - "3.3.1"
+    sources:
+      - src: doc_src
+        extensions: [rst]
+
+  jinja2:
+    url: https://github.com/pallets/jinja.git
+    sources:
+      - src: docs
+        extensions: [rst]
+        excludes: [/_static]
+
+  keycloak:
+    url: https://github.com/keycloak/keycloak.git
+    sources:
+      - src: docs
+
+  mediamtx:
+    url: https://github.com/bluenviron/mediamtx.git
+    sources:
+      - src: docs
+
+  moqtail:
+    url: https://github.com/moqtail/moqtail.git
+    sources:
+      - src: docs
+        excludes: [/.vitepress, /public]
+
+  msgspec:
+    url: https://github.com/jcrist/msgspec.git
+    sources:
+      - src: docs
+        extensions: [rst, md]
+        excludes: [/_static, /_images]
+
+  nx:
+    url: https://github.com/nrwl/nx.git
+    sources:
+      - src: astro-docs/src/content/docs
+        extensions: [mdoc, mdx]
+
+  owasp-cheatsheet:
+    url: https://github.com/OWASP/CheatSheetSeries.git
+    sources:
+      - src: cheatsheets
+        dest: cheatsheets
+
+  playwright:
+    url: https://github.com/microsoft/playwright.git
+    sources:
+      - src: docs/src
+
+  pydantic:
+    url: https://github.com/pydantic/pydantic.git
+    sources:
+      - src: docs
+
+  pytest:
+    url: https://github.com/pytest-dev/pytest.git
+    sources:
+      - src: doc/en
+        extensions: [rst]
+        excludes: [/_static]
+
+  python-dependency-injector:
+    url: https://github.com/ets-labs/python-dependency-injector.git
+    sources:
+      - src: docs
+        extensions: [rst]
+        excludes: [_static, /main/changelog.rst]
+      - src: examples
+        dest: examples
+        extensions: [py]
+
+  python-guide:
+    url: https://github.com/realpython/python-guide.git
+    sources:
+      - src: docs
+        extensions: [rst]
+        excludes: [404.rst]
+
+  rclone:
+    url: https://github.com/rclone/rclone.git
+    sources:
+      - src: docs/content
+        dest: docs/content
+
+  restic:
+    url: https://github.com/restic/restic.git
+    sources:
+      - src: doc
+        extensions: [rst]
+
+  rust-the-book:
+    url: https://github.com/rust-lang/book.git
+    sources:
+      - src: src
+        dest: src
+
+  shadcn:
+    url: https://github.com/shadcn-ui/ui.git
+    sources:
+      - src: apps/v4/content/docs
+        extensions: [mdx]
+        excludes: [/changelog]
+
+  skills:
+    url: https://github.com/mattpocock/skills.git
+    sources:
+      - src: docs
+      - src: skills/productivity
+        dest: skills/productivity
+      - src: skills/engineering
+        dest: skills/engineering
+
+  slsa:
+    url: https://github.com/slsa-framework/slsa.git
+    sources:
+      - src: spec
+        dest: spec
+        excludes: [/images, /schema]
+
+  sqlalchemy:
+    url: https://github.com/sqlalchemy/sqlalchemy.git
+    sources:
+      - src: doc/build
+        extensions: [rst]
+        excludes: [/changelog]
+      - src: examples
+        dest: examples
+        extensions: [py]
+
+  tanstack-form:
+    url: https://github.com/TanStack/form.git
+    sources:
+      - src: docs
+        includes: [/framework/react]
+        excludes: [/framework/*]
+
+  tanstack-query:
+    url: https://github.com/TanStack/query.git
+    sources:
+      - src: docs
+        includes: [/framework/react]
+        excludes: [/framework/*]
+
+  tanstack-router:
+    url: https://github.com/TanStack/router.git
+    sources:
+      - src: docs/router
+        excludes: [assets]
+
+  testing-library-docs:
+    url: https://github.com/testing-library/testing-library-docs.git
+    sources:
+      - src: docs
+        extensions: [md, mdx]
+        includes:
+          - /react-testing-library
+          - /react-native-testing-library
+        excludes:
+          - /*-testing-library
+
+  typebox:
+    url: https://github.com/sinclairzx81/typebox.git
+    sources:
+      - src: docs/docs
+        extensions: [html]
+
+  typescript-cheatsheets-react:
+    url: https://github.com/typescript-cheatsheets/react.git
+    sources:
+      - src: docs
+
+  vagrant:
+    url: https://github.com/hashicorp/web-unified-docs.git
+    version_source:
+      type: github_latest_tag
+      repo: hashicorp/vagrant
+    sources:
+      - src: "content/vagrant/{version}/content/docs"
+        extensions: [mdx]
+
+  vitest:
+    url: https://github.com/vitest-dev/vitest.git
+    sources:
+      - src: docs
+        excludes: [/.vitepress]
+      - src: examples
+        dest: examples
+        extensions: [js, jsx, ts, tsx]
+
+  zlmediakit:
+    url: https://github.com/ZLMediaKit/docs.git
+    sources:
+      - src: src
+        excludes: [/.vuepress, /zh]
